@@ -2,3 +2,9 @@
 .venv/
 __pycache__/
 *.pyc
+
+# Generated ML datasets and model weights (keep large artifacts out of Git)
+MODEL/TOKENIZATION/output/tokenized_data.jsonl
+MODEL/TOKENIZATION/output/validation_tokenized_data.jsonl
+MODEL/EMBEDDINGS/output/*.pt
+MODEL/ENCODER_ONLY/checkpoints/*.pt

@@ -13,6 +13,7 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # 2. Embedding configuration
 D_MODEL = 128
+MAX_STORIES = 100  # Keep this standalone embedding demo small on full corpora
 torch.manual_seed(42)
 
 
@@ -23,6 +24,8 @@ with open(TOKENIZED_FILE, "r", encoding="utf-8") as file:
     for line in file:
         if line.strip():
             all_stories.append(json.loads(line))
+            if len(all_stories) >= MAX_STORIES:
+                break
 
 
 # 4. Find vocabulary size and maximum sequence length
